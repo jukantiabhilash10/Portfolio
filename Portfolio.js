@@ -10,12 +10,17 @@ window.addEventListener("scroll",()=>{
 });
 
 menuBtn.addEventListener("click",()=>{
-  nav.classList.toggle("open");
-  menuBtn.textContent=nav.classList.contains("open")?"×":"☰";
+  const isOpen=nav.classList.toggle("open");
+  menuBtn.textContent=isOpen?"×":"☰";
+  menuBtn.setAttribute("aria-expanded",String(isOpen));
 });
 
 links.forEach(link=>{
-  link.addEventListener("click",()=>nav.classList.remove("open"));
+  link.addEventListener("click",()=>{
+    nav.classList.remove("open");
+    menuBtn.textContent="☰";
+    menuBtn.setAttribute("aria-expanded","false");
+  });
 });
 
 const revealObserver=new IntersectionObserver(entries=>{
