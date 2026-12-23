@@ -8,7 +8,7 @@ Source code of my personal portfolio, covering my skills, projects, experience a
 - Collapsible navigation menu
 - Scroll reveal animations
 - Highlights the current section in the navigation
-
+ 
 ## Technologies
 
 HTML, CSS, JavaScript (no framework, no build step)
